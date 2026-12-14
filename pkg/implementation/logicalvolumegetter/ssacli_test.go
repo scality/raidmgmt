@@ -233,3 +233,31 @@ func TestLogicalVolumesRunnerOutcomes(t *testing.T) {
 		})
 	}
 }
+
+// TestLogicalVolumesTwoCards reads the logical drives of each card of a node
+// with two HPE SR932i-p Gen11 cards: 15 single-drive RAID0 each.
+// The capture has no "show config" output, so the config is empty and the RAID
+// level and member drives, read from it, are not checked.
+func TestLogicalVolumesTwoCards(t *testing.T) {
+	for slot, firstDisk := range map[int]string{2: "/dev/sda", 3: "/dev/sdp"} {
+		t.Run(strconv.Itoa(slot), func(t *testing.T) {
+			mockRunner := new(MockCommandRunner)
+			ctrl := "slot=" + strconv.Itoa(slot)
+			mockRunner.On("Run", []string{"controller", ctrl, "logicaldrive", "all", "show", "detail"}).
+				Return(mockOutput("logicalvolumes/show/detail/sr932ip_slot"+strconv.Itoa(slot)+"_all"), nil)
+			mockRunner.On("Run", []string{"controller", ctrl, "show", "config"}).Return([]byte{}, nil)
+
+			s := &logicalvolumegetter.SSACLI{SSACLI: mockRunner}
+
+			logicalVolumes, err := s.LogicalVolumes(&raidcontroller.Metadata{ID: slot})
+			require.NoError(t, err)
+			require.Len(t, logicalVolumes, 15)
+			assert.Equal(t, firstDisk, logicalVolumes[0].DevicePath)
+
+			for _, lv := range logicalVolumes {
+				assert.Equal(t, slot, lv.CtrlMetadata.ID)
+				assert.NotEmpty(t, lv.DevicePath)
+			}
+		})
+	}
+}

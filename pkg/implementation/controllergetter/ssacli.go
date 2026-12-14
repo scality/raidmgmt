@@ -14,9 +14,11 @@ import (
 )
 
 const (
-	// Capture leading whitespace.
-	ssacliLeadingWhitespaceRegexpPattern = `^(\s*)`
-	ssacliNameRegexpPattern              = `HPE Smart Array (.*?) in Slot \d+`
+	// A controller block starts at its unindented header line, such as
+	// "HPE Smart Array P816i-a SR Gen10 in Slot 0 (Embedded)" or
+	// "HPE SR932i-p Gen11 in Slot 2".
+	ssacliHeaderRegexpPattern = `(?m)^\S.* in Slot \d+`
+	ssacliNameRegexpPattern   = `^(?:HPE? )?(?:Smart Array )?(.+?) in Slot \d+`
 )
 
 type SSACLI struct {
@@ -26,8 +28,8 @@ type SSACLI struct {
 var (
 	_ ports.ControllersGetter = &SSACLI{}
 
-	ssacliLeadingWhitespaceRegexp = regexp.MustCompile(ssacliLeadingWhitespaceRegexpPattern)
-	ssacliNameRegexp              = regexp.MustCompile(ssacliNameRegexpPattern)
+	ssacliHeaderRegexp = regexp.MustCompile(ssacliHeaderRegexpPattern)
+	ssacliNameRegexp   = regexp.MustCompile(ssacliNameRegexpPattern)
 )
 
 func NewSSACLI(ssacli *commandrunner.SSACLI) *SSACLI {
@@ -82,7 +84,7 @@ func (s *SSACLI) Controller(metadata *raidcontroller.Metadata) (
 }
 
 func parseControllers(output []byte) ([]*raidcontroller.RAIDController, error) {
-	blocks := utils.SplitOutput(ssacliLeadingWhitespaceRegexp, output)
+	blocks := utils.SplitOutput(ssacliHeaderRegexp, output)
 
 	controllers := make([]*raidcontroller.RAIDController, 0, len(blocks))
 

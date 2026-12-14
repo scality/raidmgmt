@@ -1,0 +1,483 @@
+
+HPE SR932i-p Gen11 in Slot 2
+
+   Array A
+
+      physicaldrive 2:1:36
+         Port: 2
+         Box: 1
+         Bay: 36
+         Status: OK
+         Drive Type: Data Drive
+         Interface Type: SAS
+         Size: 16 TB
+         Drive exposed to OS: False
+         Logical/Physical Block Size: 512/4096
+         Rotational Speed: 7200
+         Firmware Revision: HPD3
+         Serial Number: SIMD0001
+         WWID: 5000C50030000001
+         Model: HPE     MB16000JYEVC
+         Current Temperature (C): 27
+         Maximum Temperature (C): 28
+         PHY Count: 2
+         PHY Transfer Rate: 12.0Gbps, Unknown
+         PHY Physical Link Rate: 12.0Gbps, Unknown
+         PHY Maximum Link Rate: 12.0Gbps, 12.0Gbps
+         Drive Authentication Status: Not Applicable
+         Sanitize Erase Supported: True
+         Unrestricted Sanitize Supported: True
+         Shingled Magnetic Recording Support: None
+         Drive Unique ID: 5000C50030000010
+         Multi-Actuator Drive: False
+         Write Cache Status: Disabled
+
+
+   Array B
+
+      physicaldrive 2:1:37
+         Port: 2
+         Box: 1
+         Bay: 37
+         Status: OK
+         Drive Type: Data Drive
+         Interface Type: SAS
+         Size: 16 TB
+         Drive exposed to OS: False
+         Logical/Physical Block Size: 512/4096
+         Rotational Speed: 7200
+         Firmware Revision: HPD3
+         Serial Number: SIMD0002
+         WWID: 5000C50030000002
+         Model: HPE     MB16000JYEVC
+         Current Temperature (C): 26
+         Maximum Temperature (C): 28
+         PHY Count: 2
+         PHY Transfer Rate: 12.0Gbps, Unknown
+         PHY Physical Link Rate: 12.0Gbps, Unknown
+         PHY Maximum Link Rate: 12.0Gbps, 12.0Gbps
+         Drive Authentication Status: Not Applicable
+         Sanitize Erase Supported: True
+         Unrestricted Sanitize Supported: True
+         Shingled Magnetic Recording Support: None
+         Drive Unique ID: 5000C50030000011
+         Multi-Actuator Drive: False
+         Write Cache Status: Disabled
+
+
+   Array C
+
+      physicaldrive 2:1:38
+         Port: 2
+         Box: 1
+         Bay: 38
+         Status: OK
+         Drive Type: Data Drive
+         Interface Type: SAS
+         Size: 16 TB
+         Drive exposed to OS: False
+         Logical/Physical Block Size: 512/4096
+         Rotational Speed: 7200
+         Firmware Revision: HPD3
+         Serial Number: SIMD0003
+         WWID: 5000C50030000003
+         Model: HPE     MB16000JYEVC
+         Current Temperature (C): 26
+         Maximum Temperature (C): 28
+         PHY Count: 2
+         PHY Transfer Rate: 12.0Gbps, Unknown
+         PHY Physical Link Rate: 12.0Gbps, Unknown
+         PHY Maximum Link Rate: 12.0Gbps, 12.0Gbps
+         Drive Authentication Status: Not Applicable
+         Sanitize Erase Supported: True
+         Unrestricted Sanitize Supported: True
+         Shingled Magnetic Recording Support: None
+         Drive Unique ID: 5000C50030000012
+         Multi-Actuator Drive: False
+         Write Cache Status: Disabled
+
+
+   Array D
+
+      physicaldrive 2:1:40
+         Port: 2
+         Box: 1
+         Bay: 40
+         Status: OK
+         Drive Type: Data Drive
+         Interface Type: SAS
+         Size: 16 TB
+         Drive exposed to OS: False
+         Logical/Physical Block Size: 512/4096
+         Rotational Speed: 7200
+         Firmware Revision: HPD3
+         Serial Number: SIMD0004
+         WWID: 5000C50030000004
+         Model: HPE     MB16000JYEVC
+         Current Temperature (C): 26
+         Maximum Temperature (C): 27
+         PHY Count: 2
+         PHY Transfer Rate: 12.0Gbps, Unknown
+         PHY Physical Link Rate: 12.0Gbps, Unknown
+         PHY Maximum Link Rate: 12.0Gbps, 12.0Gbps
+         Drive Authentication Status: Not Applicable
+         Sanitize Erase Supported: True
+         Unrestricted Sanitize Supported: True
+         Shingled Magnetic Recording Support: None
+         Drive Unique ID: 5000C50030000013
+         Multi-Actuator Drive: False
+         Write Cache Status: Disabled
+
+
+   Array E
+
+      physicaldrive 2:1:41
+         Port: 2
+         Box: 1
+         Bay: 41
+         Status: OK
+         Drive Type: Data Drive
+         Interface Type: SAS
+         Size: 16 TB
+         Drive exposed to OS: False
+         Logical/Physical Block Size: 512/4096
+         Rotational Speed: 7200
+         Firmware Revision: HPD3
+         Serial Number: SIMD0005
+         WWID: 5000C50030000005
+         Model: HPE     MB16000JYEVC
+         Current Temperature (C): 26
+         Maximum Temperature (C): 28
+         PHY Count: 2
+         PHY Transfer Rate: 12.0Gbps, Unknown
+         PHY Physical Link Rate: 12.0Gbps, Unknown
+         PHY Maximum Link Rate: 12.0Gbps, 12.0Gbps
+         Drive Authentication Status: Not Applicable
+         Sanitize Erase Supported: True
+         Unrestricted Sanitize Supported: True
+         Shingled Magnetic Recording Support: None
+         Drive Unique ID: 5000C50030000014
+         Multi-Actuator Drive: False
+         Write Cache Status: Disabled
+
+
+   Array F
+
+      physicaldrive 2:1:42
+         Port: 2
+         Box: 1
+         Bay: 42
+         Status: OK
+         Drive Type: Data Drive
+         Interface Type: SAS
+         Size: 16 TB
+         Drive exposed to OS: False
+         Logical/Physical Block Size: 512/4096
+         Rotational Speed: 7200
+         Firmware Revision: HPD3
+         Serial Number: SIMD0006
+         WWID: 5000C50030000006
+         Model: HPE     MB16000JYEVC
+         Current Temperature (C): 26
+         Maximum Temperature (C): 28
+         PHY Count: 2
+         PHY Transfer Rate: 12.0Gbps, Unknown
+         PHY Physical Link Rate: 12.0Gbps, Unknown
+         PHY Maximum Link Rate: 12.0Gbps, 12.0Gbps
+         Drive Authentication Status: Not Applicable
+         Sanitize Erase Supported: True
+         Unrestricted Sanitize Supported: True
+         Shingled Magnetic Recording Support: None
+         Drive Unique ID: 5000C50030000015
+         Multi-Actuator Drive: False
+         Write Cache Status: Disabled
+
+
+   Array G
+
+      physicaldrive 2:1:43
+         Port: 2
+         Box: 1
+         Bay: 43
+         Status: OK
+         Drive Type: Data Drive
+         Interface Type: SAS
+         Size: 16 TB
+         Drive exposed to OS: False
+         Logical/Physical Block Size: 512/4096
+         Rotational Speed: 7200
+         Firmware Revision: HPD3
+         Serial Number: SIMD0007
+         WWID: 5000C50030000007
+         Model: HPE     MB16000JYEVC
+         Current Temperature (C): 31
+         Maximum Temperature (C): 32
+         PHY Count: 2
+         PHY Transfer Rate: 12.0Gbps, Unknown
+         PHY Physical Link Rate: 12.0Gbps, Unknown
+         PHY Maximum Link Rate: 12.0Gbps, 12.0Gbps
+         Drive Authentication Status: Not Applicable
+         Sanitize Erase Supported: True
+         Unrestricted Sanitize Supported: True
+         Shingled Magnetic Recording Support: None
+         Drive Unique ID: 5000C50030000016
+         Multi-Actuator Drive: False
+         Write Cache Status: Disabled
+
+
+   Array H
+
+      physicaldrive 2:1:44
+         Port: 2
+         Box: 1
+         Bay: 44
+         Status: OK
+         Drive Type: Data Drive
+         Interface Type: SAS
+         Size: 16 TB
+         Drive exposed to OS: False
+         Logical/Physical Block Size: 512/4096
+         Rotational Speed: 7200
+         Firmware Revision: HPD3
+         Serial Number: SIMD0008
+         WWID: 5000C50030000008
+         Model: HPE     MB16000JYEVC
+         Current Temperature (C): 31
+         Maximum Temperature (C): 32
+         PHY Count: 2
+         PHY Transfer Rate: 12.0Gbps, Unknown
+         PHY Physical Link Rate: 12.0Gbps, Unknown
+         PHY Maximum Link Rate: 12.0Gbps, 12.0Gbps
+         Drive Authentication Status: Not Applicable
+         Sanitize Erase Supported: True
+         Unrestricted Sanitize Supported: True
+         Shingled Magnetic Recording Support: None
+         Drive Unique ID: 5000C50030000017
+         Multi-Actuator Drive: False
+         Write Cache Status: Disabled
+
+
+   Array I
+
+      physicaldrive 2:1:45
+         Port: 2
+         Box: 1
+         Bay: 45
+         Status: OK
+         Drive Type: Data Drive
+         Interface Type: SAS
+         Size: 16 TB
+         Drive exposed to OS: False
+         Logical/Physical Block Size: 512/4096
+         Rotational Speed: 7200
+         Firmware Revision: HPD3
+         Serial Number: SIMD0009
+         WWID: 5000C50030000009
+         Model: HPE     MB16000JYEVC
+         Current Temperature (C): 29
+         Maximum Temperature (C): 30
+         PHY Count: 2
+         PHY Transfer Rate: 12.0Gbps, Unknown
+         PHY Physical Link Rate: 12.0Gbps, Unknown
+         PHY Maximum Link Rate: 12.0Gbps, 12.0Gbps
+         Drive Authentication Status: Not Applicable
+         Sanitize Erase Supported: True
+         Unrestricted Sanitize Supported: True
+         Shingled Magnetic Recording Support: None
+         Drive Unique ID: 5000C50030000018
+         Multi-Actuator Drive: False
+         Write Cache Status: Disabled
+
+
+   Array J
+
+      physicaldrive 2:1:47
+         Port: 2
+         Box: 1
+         Bay: 47
+         Status: OK
+         Drive Type: Data Drive
+         Interface Type: SAS
+         Size: 16 TB
+         Drive exposed to OS: False
+         Logical/Physical Block Size: 512/4096
+         Rotational Speed: 7200
+         Firmware Revision: HPD3
+         Serial Number: SIMD0010
+         WWID: 5000C5003000000A
+         Model: HPE     MB16000JYEVC
+         Current Temperature (C): 29
+         Maximum Temperature (C): 30
+         PHY Count: 2
+         PHY Transfer Rate: 12.0Gbps, Unknown
+         PHY Physical Link Rate: 12.0Gbps, Unknown
+         PHY Maximum Link Rate: 12.0Gbps, 12.0Gbps
+         Drive Authentication Status: Not Applicable
+         Sanitize Erase Supported: True
+         Unrestricted Sanitize Supported: True
+         Shingled Magnetic Recording Support: None
+         Drive Unique ID: 5000C50030000019
+         Multi-Actuator Drive: False
+         Write Cache Status: Disabled
+
+
+   Array K
+
+      physicaldrive 2:1:48
+         Port: 2
+         Box: 1
+         Bay: 48
+         Status: OK
+         Drive Type: Data Drive
+         Interface Type: SAS
+         Size: 16 TB
+         Drive exposed to OS: False
+         Logical/Physical Block Size: 512/4096
+         Rotational Speed: 7200
+         Firmware Revision: HPD3
+         Serial Number: SIMD0011
+         WWID: 5000C5003000000B
+         Model: HPE     MB16000JYEVC
+         Current Temperature (C): 30
+         Maximum Temperature (C): 31
+         PHY Count: 2
+         PHY Transfer Rate: 12.0Gbps, Unknown
+         PHY Physical Link Rate: 12.0Gbps, Unknown
+         PHY Maximum Link Rate: 12.0Gbps, 12.0Gbps
+         Drive Authentication Status: Not Applicable
+         Sanitize Erase Supported: True
+         Unrestricted Sanitize Supported: True
+         Shingled Magnetic Recording Support: None
+         Drive Unique ID: 5000C5003000001A
+         Multi-Actuator Drive: False
+         Write Cache Status: Disabled
+
+
+   Array L
+
+      physicaldrive 2:1:49
+         Port: 2
+         Box: 1
+         Bay: 49
+         Status: OK
+         Drive Type: Data Drive
+         Interface Type: SAS
+         Size: 16 TB
+         Drive exposed to OS: False
+         Logical/Physical Block Size: 512/4096
+         Rotational Speed: 7200
+         Firmware Revision: HPD3
+         Serial Number: SIMD0012
+         WWID: 5000C5003000000C
+         Model: HPE     MB16000JYEVC
+         Current Temperature (C): 29
+         Maximum Temperature (C): 29
+         PHY Count: 2
+         PHY Transfer Rate: 12.0Gbps, Unknown
+         PHY Physical Link Rate: 12.0Gbps, Unknown
+         PHY Maximum Link Rate: 12.0Gbps, 12.0Gbps
+         Drive Authentication Status: Not Applicable
+         Sanitize Erase Supported: True
+         Unrestricted Sanitize Supported: True
+         Shingled Magnetic Recording Support: None
+         Drive Unique ID: 5000C5003000001B
+         Multi-Actuator Drive: False
+         Write Cache Status: Disabled
+
+
+   Array M
+
+      physicaldrive 2:1:50
+         Port: 2
+         Box: 1
+         Bay: 50
+         Status: OK
+         Drive Type: Data Drive
+         Interface Type: SAS
+         Size: 16 TB
+         Drive exposed to OS: False
+         Logical/Physical Block Size: 512/4096
+         Rotational Speed: 7200
+         Firmware Revision: HPD3
+         Serial Number: SIMD0013
+         WWID: 5000C5003000000D
+         Model: HPE     MB16000JYEVC
+         Current Temperature (C): 33
+         Maximum Temperature (C): 34
+         PHY Count: 2
+         PHY Transfer Rate: 12.0Gbps, Unknown
+         PHY Physical Link Rate: 12.0Gbps, Unknown
+         PHY Maximum Link Rate: 12.0Gbps, 12.0Gbps
+         Drive Authentication Status: Not Applicable
+         Sanitize Erase Supported: True
+         Unrestricted Sanitize Supported: True
+         Shingled Magnetic Recording Support: None
+         Drive Unique ID: 5000C5003000001C
+         Multi-Actuator Drive: False
+         Write Cache Status: Disabled
+
+
+   Array N
+
+      physicaldrive 2:1:51
+         Port: 2
+         Box: 1
+         Bay: 51
+         Status: OK
+         Drive Type: Data Drive
+         Interface Type: SAS
+         Size: 16 TB
+         Drive exposed to OS: False
+         Logical/Physical Block Size: 512/4096
+         Rotational Speed: 7200
+         Firmware Revision: HPD3
+         Serial Number: SIMD0014
+         WWID: 5000C5003000000E
+         Model: HPE     MB16000JYEVC
+         Current Temperature (C): 34
+         Maximum Temperature (C): 35
+         PHY Count: 2
+         PHY Transfer Rate: 12.0Gbps, Unknown
+         PHY Physical Link Rate: 12.0Gbps, Unknown
+         PHY Maximum Link Rate: 12.0Gbps, 12.0Gbps
+         Drive Authentication Status: Not Applicable
+         Sanitize Erase Supported: True
+         Unrestricted Sanitize Supported: True
+         Shingled Magnetic Recording Support: None
+         Drive Unique ID: 5000C5003000001D
+         Multi-Actuator Drive: False
+         Write Cache Status: Disabled
+
+
+   Array O
+
+      physicaldrive 2:1:52
+         Port: 2
+         Box: 1
+         Bay: 52
+         Status: OK
+         Drive Type: Data Drive
+         Interface Type: SAS
+         Size: 16 TB
+         Drive exposed to OS: False
+         Logical/Physical Block Size: 512/4096
+         Rotational Speed: 7200
+         Firmware Revision: HPD3
+         Serial Number: SIMD0015
+         WWID: 5000C5003000000F
+         Model: HPE     MB16000JYEVC
+         Current Temperature (C): 31
+         Maximum Temperature (C): 32
+         PHY Count: 2
+         PHY Transfer Rate: 12.0Gbps, Unknown
+         PHY Physical Link Rate: 12.0Gbps, Unknown
+         PHY Maximum Link Rate: 12.0Gbps, 12.0Gbps
+         Drive Authentication Status: Not Applicable
+         Sanitize Erase Supported: True
+         Unrestricted Sanitize Supported: True
+         Shingled Magnetic Recording Support: None
+         Drive Unique ID: 5000C5003000001E
+         Multi-Actuator Drive: False
+         Write Cache Status: Disabled
+
+
