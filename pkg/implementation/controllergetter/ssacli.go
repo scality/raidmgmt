@@ -18,7 +18,7 @@ const (
 	// "HPE Smart Array P816i-a SR Gen10 in Slot 0 (Embedded)" or
 	// "HPE SR932i-p Gen11 in Slot 2".
 	ssacliHeaderRegexpPattern = `(?m)^\S.* in Slot \d+`
-	ssacliNameRegexpPattern   = `^(?:HPE? )?(?:Smart Array )?(.+?) in Slot \d+`
+	ssacliNameRegexpPattern   = `^(?:HPE? )?(?:Smart Array )?(\S.*?) in Slot \d+`
 )
 
 type SSACLI struct {

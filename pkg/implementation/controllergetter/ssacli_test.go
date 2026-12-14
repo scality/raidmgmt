@@ -139,7 +139,8 @@ func TestControllersTwoCards(t *testing.T) {
 }
 
 // TestControllerName checks the name read from the header line of each
-// controller family.
+// controller family, and that an indented line naming a slot does not
+// replace it.
 func TestControllerName(t *testing.T) {
 	tests := map[string]string{
 		"HPE Smart Array P816i-a SR Gen10 in Slot 0 (Embedded)": "P816i-a SR Gen10",
@@ -152,7 +153,7 @@ func TestControllerName(t *testing.T) {
 		t.Run(want, func(t *testing.T) {
 			mockRunner := new(MockCommandRunner)
 			mockRunner.On("Run", []string{"controller", "slot=0", "show", "detail"}).
-				Return([]byte("\n"+header+"\n   Slot: 0\n"), nil)
+				Return([]byte("\n"+header+"\n   Slot: 0\n   Secondary Boot Volume: Drive in Slot 3\n"), nil)
 
 			s := &controllergetter.SSACLI{SSACLI: mockRunner}
 
