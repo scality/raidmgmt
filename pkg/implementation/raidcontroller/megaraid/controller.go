@@ -23,8 +23,6 @@ func (a *Adapter) controllers() ([]*raidcontroller.RAIDController, error) {
 	raidControllers := make([]*raidcontroller.RAIDController, 0)
 
 	for _, controller := range output.Controllers {
-		// Get the system overview for the controller
-		// This is needed to get the controller ID
 		systemOverview, err := utils.UnmarshalToSlice[SystemOverview](
 			controller.ResponseData, "System Overview",
 		)
@@ -36,20 +34,18 @@ func (a *Adapter) controllers() ([]*raidcontroller.RAIDController, error) {
 			)
 		}
 
-		metadata := raidcontroller.Metadata{
-			// Take the index 0 because there is only one system overview
-			// for a controller
-			ID: systemOverview[0].Ctl,
-		}
+		// "show all" returns one block whose System Overview lists every
+		// controller of the host, one row per card.
+		for _, overview := range systemOverview {
+			metadata := raidcontroller.Metadata{ID: overview.Ctl}
 
-		// Get the controller
-		ctrl, err := a.controller(&metadata)
-		if err != nil {
-			return nil, errors.Wrapf(err, "failed to get controller %d", metadata.ID)
-		}
+			ctrl, err := a.controller(&metadata)
+			if err != nil {
+				return nil, errors.Wrapf(err, "failed to get controller %d", metadata.ID)
+			}
 
-		// Append the controller to the list
-		raidControllers = append(raidControllers, ctrl)
+			raidControllers = append(raidControllers, ctrl)
+		}
 	}
 
 	return raidControllers, nil

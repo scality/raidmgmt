@@ -17,6 +17,7 @@ import (
 	megaraid2 "github.com/scality/raidmgmt/pkg/implementation/raidcontroller/megaraid"
 	mocks2 "github.com/scality/raidmgmt/pkg/implementation/raidcontroller/megaraid/mocks"
 
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/suite"
 )
@@ -268,6 +269,50 @@ func (s *UnitTestSuite) TestControllers() {
 			s.Len(controllers, tt.controllersExpected)
 		}
 	}
+}
+
+func (s *UnitTestSuite) TestControllersTwoCards() {
+	s.mockRunner.On("Run", []string{"show", "all"}).
+		Return(mockReturn("controllers/all_two_controllers"))
+	s.mockRunner.On("Run", []string{"/c0", "show", "all"}).
+		Return(mockReturn("controllers/c0"))
+	s.mockRunner.On("Run", []string{"/c1", "show", "all"}).
+		Return(mockReturn("controllers/c1"))
+
+	controllers, err := s.a.Controllers()
+
+	s.Require().NoError(err)
+	s.Require().Len(controllers, 2)
+	s.Equal(0, controllers[0].ID)
+	s.Equal("SKC5120859", controllers[0].Serial)
+	s.Equal(1, controllers[1].ID)
+	s.Equal("FAKESERIAL1", controllers[1].Serial)
+}
+
+// One unreadable card fails the whole listing, as storcli2 does: a partial
+// list would hide the broken card.
+func (s *UnitTestSuite) TestControllersOneCardFails() {
+	s.mockRunner.On("Run", []string{"show", "all"}).
+		Return(mockReturn("controllers/all_two_controllers"))
+	s.mockRunner.On("Run", []string{"/c0", "show", "all"}).
+		Return(mockReturn("controllers/c0"))
+	s.mockRunner.On("Run", []string{"/c1", "show", "all"}).
+		Return(nil, assert.AnError)
+
+	controllers, err := s.a.Controllers()
+
+	s.Require().ErrorIs(err, assert.AnError)
+	s.Nil(controllers)
+}
+
+func (s *UnitTestSuite) TestControllersEmptyOverview() {
+	s.mockRunner.On("Run", []string{"show", "all"}).
+		Return(mockReturn("controllers/all_empty_overview"))
+
+	controllers, err := s.a.Controllers()
+
+	s.Require().NoError(err)
+	s.Empty(controllers)
 }
 
 func (s *UnitTestSuite) TestController() {
