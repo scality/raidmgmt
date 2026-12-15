@@ -551,3 +551,26 @@ func TestSSACLIFailedDriveOfARealController(t *testing.T) {
 	assert.Equal(t, physicaldrive.PDStatusFailed, pd.Status)
 	assert.Equal(t, physicaldrive.DiskTypeHDD, pd.Type)
 }
+
+// TestSSACLIPhysicalDrivesSRSeries reads the drives of one card of a node
+// with two HPE SR932i-p Gen11 cards. The capture has no output for
+// the other card.
+func TestSSACLIPhysicalDrivesSRSeries(t *testing.T) {
+	mockRunner := new(MockCommandRunner)
+	mockRunner.On("Run", []string{"controller", "slot=2", "physicaldrive", "all", "show", "detail"}).
+		Return(mockOutput("physicaldrives/sr932ip_slot2_all_detail"), nil)
+	mockRunner.On("Run", mock.AnythingOfType("[]string")).Return([]byte(`{"blockdevices": []}`), nil)
+
+	s := &SSACLI{SSACLI: mockRunner, LSBLK: mockRunner}
+
+	physicalDrives, err := s.PhysicalDrives(&raidcontroller.Metadata{ID: 2})
+	require.NoError(t, err)
+	require.Len(t, physicalDrives, 15)
+
+	for _, pd := range physicalDrives {
+		assert.Equal(t, 2, pd.CtrlMetadata.ID)
+		assert.Regexp(t, `^2:1:\d+$`, pd.Slot)
+		assert.Equal(t, physicaldrive.DiskTypeHDD, pd.Type)
+		assert.Equal(t, physicaldrive.PDStatusUsed, pd.Status)
+	}
+}

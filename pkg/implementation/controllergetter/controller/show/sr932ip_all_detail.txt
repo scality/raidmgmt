@@ -1,0 +1,204 @@
+
+HPE SR932i-p Gen11 in Slot 2
+   Bus Interface: PCI
+   Slot: 2
+   Serial Number: SIMC0001
+   RAID 6 Status: Enabled
+   Controller Status: OK
+   Hardware Revision: B
+   Hardware Minor Revision: 1
+   Firmware Version: 03.01.47.052
+   Firmware Supports Online Firmware Activation: False
+   Rebuild Priority: High
+   Expand Priority: Medium
+   Surface Scan Delay: 3 secs
+   Surface Scan Mode: Idle
+   Parallel Surface Scan Supported: Yes
+   Current Parallel Surface Scan Count: 1
+   Max Parallel Surface Scan Count: 16
+   Queue Depth: Automatic
+   Monitor and Performance Delay: 60 min
+   Elevator Sort: Enabled
+   Degraded Performance Optimization: Disabled
+   Inconsistency Repair Policy: Disabled
+   Write Cache Bypass Threshold Size: 1040 KiB
+   Wait for Cache Room: Disabled
+   Surface Analysis Inconsistency Notification: Disabled
+   Post Prompt Timeout: 15 secs
+   Cache Board Present: True
+   Cache Status: OK
+   Cache Ratio: 50% Read / 50% Write
+   Configured Drive Write Cache Policy: Default
+   Unconfigured Drive Write Cache Policy: Default
+   Total Cache Size: 8.0
+   Total Cache Memory Available: 7.3
+   Battery Backed Cache Size: 4.0
+   No-Battery Write Cache: Disabled
+   SSD Caching RAID5 WriteBack Enabled: True
+   SSD Caching Version: 2
+   Cache Backup Power Source: Batteries
+   Battery/Capacitor Count: 1
+   Battery/Capacitor Status: OK
+   SATA NCQ Supported: True
+   Spare Activation Mode: Activate on physical drive failure (default)
+   Spare Spindown Policy Supported: True
+   Spare Spindown Policy Enabled  : False
+   Controller Temperature (C): 45
+   Number of Ports: 4 Internal only
+   Encryption: Not Set
+   Express Local Encryption: False
+   SED Based Encryption Supported: True
+   SED Based Encryption Local Mode Supported: True
+   SED Based Encryption Remote Mode Supported: True
+   SED Based Encryption Passwords in Remote Mode Supported: True
+   SED Encryption: Off
+   Driver Name: smartpqi
+   Driver Version: Linux 2.1.24-046
+   WWN Port: 5000C5003000003D
+   PCI Address (Domain:Bus:Device.Function): 0000:14:00.0
+   Negotiated PCIe Data Rate: PCIe 4.0 x16 (31504 MB/s)
+   Controller Mode: Mixed
+   Port Max Phy Rate Limiting Supported: False
+   Latency Scheduler Setting: Disabled
+   Current Power Mode: MaxPerformance
+   Survival Mode: Enabled
+   Host Serial Number: SIMH0001
+   Sanitize Erase Supported: True
+   Sanitize Lock: None
+   Sensor ID: 0
+      Location: Inlet Ambient
+      Current Value (C): 30
+      Max Value Since Power On: 31
+   Sensor ID: 1
+      Location: ASIC
+      Current Value (C): 45
+      Max Value Since Power On: 46
+   Sensor ID: 2
+      Location: Bottom
+      Current Value (C): 31
+      Max Value Since Power On: 32
+   Sensor ID: 3
+      Location: Top
+      Current Value (C): 38
+      Max Value Since Power On: 39
+   Primary Boot Volume: None
+   Secondary Boot Volume: None
+   Maximum Payload Size: 512
+   Maximum Read Request Size: 2048
+   SPDM Supports Get Slot Certificate Chain: YES
+   SPDM Supports Get Controller Info       : YES
+   SPDM Supports Get Slot Info             : YES
+   SPDM Supports Set Import Certificate    : YES
+   SPDM Supports Set Invalidate Slot       : no
+   Surface Scan Completion Supported: True
+   Persistent Event Log Policy Change Supported: False
+   UEFI Health Reporting Mode Supported: True
+   UEFI Health Reporting Mode: All
+   Firmware Supports NVMe Log Pages: True
+   Firmware Supports NAND Field: True
+      NAND Type: Kioxia TH58TFXX
+   Firmware Supports NOR Field: True
+      NOR Type: Micron MT25QU256ABA
+
+HPE SR932i-p Gen11 in Slot 3
+   Bus Interface: PCI
+   Slot: 3
+   Serial Number: SIMC0002
+   RAID 6 Status: Enabled
+   Controller Status: OK
+   Hardware Revision: B
+   Hardware Minor Revision: 1
+   Firmware Version: 03.01.47.052
+   Firmware Supports Online Firmware Activation: False
+   Rebuild Priority: High
+   Expand Priority: Medium
+   Surface Scan Delay: 3 secs
+   Surface Scan Mode: Idle
+   Parallel Surface Scan Supported: Yes
+   Current Parallel Surface Scan Count: 1
+   Max Parallel Surface Scan Count: 16
+   Queue Depth: Automatic
+   Monitor and Performance Delay: 60 min
+   Elevator Sort: Enabled
+   Degraded Performance Optimization: Disabled
+   Inconsistency Repair Policy: Disabled
+   Write Cache Bypass Threshold Size: 1040 KiB
+   Wait for Cache Room: Disabled
+   Surface Analysis Inconsistency Notification: Disabled
+   Post Prompt Timeout: 15 secs
+   Cache Board Present: True
+   Cache Status: OK
+   Cache Ratio: 50% Read / 50% Write
+   Configured Drive Write Cache Policy: Default
+   Unconfigured Drive Write Cache Policy: Default
+   Total Cache Size: 8.0
+   Total Cache Memory Available: 7.3
+   Battery Backed Cache Size: 4.0
+   No-Battery Write Cache: Disabled
+   SSD Caching RAID5 WriteBack Enabled: True
+   SSD Caching Version: 2
+   Cache Backup Power Source: Batteries
+   Battery/Capacitor Count: 1
+   Battery/Capacitor Status: OK
+   SATA NCQ Supported: True
+   Spare Activation Mode: Activate on physical drive failure (default)
+   Spare Spindown Policy Supported: True
+   Spare Spindown Policy Enabled  : False
+   Controller Temperature (C): 48
+   Number of Ports: 4 Internal only
+   Encryption: Not Set
+   Express Local Encryption: False
+   SED Based Encryption Supported: True
+   SED Based Encryption Local Mode Supported: True
+   SED Based Encryption Remote Mode Supported: True
+   SED Based Encryption Passwords in Remote Mode Supported: True
+   SED Encryption: Off
+   Driver Name: smartpqi
+   Driver Version: Linux 2.1.24-046
+   WWN Port: 5000C5003000003E
+   PCI Address (Domain:Bus:Device.Function): 0000:B6:00.0
+   Negotiated PCIe Data Rate: PCIe 4.0 x16 (31504 MB/s)
+   Controller Mode: Mixed
+   Port Max Phy Rate Limiting Supported: False
+   Latency Scheduler Setting: Disabled
+   Current Power Mode: MaxPerformance
+   Survival Mode: Enabled
+   Host Serial Number: SIMH0001
+   Sanitize Erase Supported: True
+   Sanitize Lock: None
+   Sensor ID: 0
+      Location: Inlet Ambient
+      Current Value (C): 30
+      Max Value Since Power On: 31
+   Sensor ID: 1
+      Location: ASIC
+      Current Value (C): 48
+      Max Value Since Power On: 49
+   Sensor ID: 2
+      Location: Bottom
+      Current Value (C): 31
+      Max Value Since Power On: 32
+   Sensor ID: 3
+      Location: Top
+      Current Value (C): 39
+      Max Value Since Power On: 40
+   Primary Boot Volume: None
+   Secondary Boot Volume: None
+   Maximum Payload Size: 512
+   Maximum Read Request Size: 2048
+   SPDM Supports Get Slot Certificate Chain: YES
+   SPDM Supports Get Controller Info       : YES
+   SPDM Supports Get Slot Info             : YES
+   SPDM Supports Set Import Certificate    : YES
+   SPDM Supports Set Invalidate Slot       : no
+   Surface Scan Completion Supported: True
+   Persistent Event Log Policy Change Supported: False
+   UEFI Health Reporting Mode Supported: True
+   UEFI Health Reporting Mode: All
+   Firmware Supports NVMe Log Pages: True
+   Firmware Supports NAND Field: True
+      NAND Type: Kioxia TH58TFXX
+   Firmware Supports NOR Field: True
+      NOR Type: Micron MT25QU256ABA
+
+

@@ -1,0 +1,333 @@
+
+HPE SR932i-p Gen11 in Slot 2
+
+   Array A
+
+      Logical Drive: 1
+         Size: 14.55 TB
+         Fault Tolerance: 0
+         Heads: 255
+         Sectors Per Track: 32
+         Cylinders: 65535
+         Strip Size: 256 KB
+         Full Stripe Size: 256 KB
+         Status: OK
+         MultiDomain Status: OK
+         Caching:  Enabled
+         Last Surface Scan Completed: False
+         Unique Identifier: 00000000000000005000C5003000002E
+         Disk Name: /dev/sda
+         Mount Points: None
+         Logical Drive Label: Logical Drive 1
+         Drive Type: Data
+         LD Acceleration Method: Controller Cache
+
+
+   Array B
+
+      Logical Drive: 2
+         Size: 14.55 TB
+         Fault Tolerance: 0
+         Heads: 255
+         Sectors Per Track: 32
+         Cylinders: 65535
+         Strip Size: 256 KB
+         Full Stripe Size: 256 KB
+         Status: OK
+         MultiDomain Status: OK
+         Caching:  Enabled
+         Last Surface Scan Completed: False
+         Unique Identifier: 00000000000000005000C5003000002F
+         Disk Name: /dev/sdb
+         Mount Points: None
+         Logical Drive Label: Logical Drive 2
+         Drive Type: Data
+         LD Acceleration Method: Controller Cache
+
+
+   Array C
+
+      Logical Drive: 3
+         Size: 14.55 TB
+         Fault Tolerance: 0
+         Heads: 255
+         Sectors Per Track: 32
+         Cylinders: 65535
+         Strip Size: 256 KB
+         Full Stripe Size: 256 KB
+         Status: OK
+         MultiDomain Status: OK
+         Caching:  Enabled
+         Last Surface Scan Completed: False
+         Unique Identifier: 00000000000000005000C50030000030
+         Disk Name: /dev/sdc
+         Mount Points: None
+         Logical Drive Label: Logical Drive 3
+         Drive Type: Data
+         LD Acceleration Method: Controller Cache
+
+
+   Array D
+
+      Logical Drive: 4
+         Size: 14.55 TB
+         Fault Tolerance: 0
+         Heads: 255
+         Sectors Per Track: 32
+         Cylinders: 65535
+         Strip Size: 256 KB
+         Full Stripe Size: 256 KB
+         Status: OK
+         MultiDomain Status: OK
+         Caching:  Enabled
+         Last Surface Scan Completed: False
+         Unique Identifier: 00000000000000005000C50030000031
+         Disk Name: /dev/sdd
+         Mount Points: None
+         Logical Drive Label: Logical Drive 4
+         Drive Type: Data
+         LD Acceleration Method: Controller Cache
+
+
+   Array E
+
+      Logical Drive: 5
+         Size: 14.55 TB
+         Fault Tolerance: 0
+         Heads: 255
+         Sectors Per Track: 32
+         Cylinders: 65535
+         Strip Size: 256 KB
+         Full Stripe Size: 256 KB
+         Status: OK
+         MultiDomain Status: OK
+         Caching:  Enabled
+         Last Surface Scan Completed: False
+         Unique Identifier: 00000000000000005000C50030000032
+         Disk Name: /dev/sde
+         Mount Points: None
+         Logical Drive Label: Logical Drive 5
+         Drive Type: Data
+         LD Acceleration Method: Controller Cache
+
+
+   Array F
+
+      Logical Drive: 6
+         Size: 14.55 TB
+         Fault Tolerance: 0
+         Heads: 255
+         Sectors Per Track: 32
+         Cylinders: 65535
+         Strip Size: 256 KB
+         Full Stripe Size: 256 KB
+         Status: OK
+         MultiDomain Status: OK
+         Caching:  Enabled
+         Last Surface Scan Completed: False
+         Unique Identifier: 00000000000000005000C50030000033
+         Disk Name: /dev/sdf
+         Mount Points: None
+         Logical Drive Label: Logical Drive 6
+         Drive Type: Data
+         LD Acceleration Method: Controller Cache
+
+
+   Array G
+
+      Logical Drive: 7
+         Size: 14.55 TB
+         Fault Tolerance: 0
+         Heads: 255
+         Sectors Per Track: 32
+         Cylinders: 65535
+         Strip Size: 256 KB
+         Full Stripe Size: 256 KB
+         Status: OK
+         MultiDomain Status: OK
+         Caching:  Enabled
+         Last Surface Scan Completed: False
+         Unique Identifier: 00000000000000005000C50030000034
+         Disk Name: /dev/sdg
+         Mount Points: None
+         Logical Drive Label: Logical Drive 7
+         Drive Type: Data
+         LD Acceleration Method: Controller Cache
+
+
+   Array H
+
+      Logical Drive: 8
+         Size: 14.55 TB
+         Fault Tolerance: 0
+         Heads: 255
+         Sectors Per Track: 32
+         Cylinders: 65535
+         Strip Size: 256 KB
+         Full Stripe Size: 256 KB
+         Status: OK
+         MultiDomain Status: OK
+         Caching:  Enabled
+         Last Surface Scan Completed: False
+         Unique Identifier: 00000000000000005000C50030000035
+         Disk Name: /dev/sdh
+         Mount Points: None
+         Logical Drive Label: Logical Drive 8
+         Drive Type: Data
+         LD Acceleration Method: Controller Cache
+
+
+   Array I
+
+      Logical Drive: 9
+         Size: 14.55 TB
+         Fault Tolerance: 0
+         Heads: 255
+         Sectors Per Track: 32
+         Cylinders: 65535
+         Strip Size: 256 KB
+         Full Stripe Size: 256 KB
+         Status: OK
+         MultiDomain Status: OK
+         Caching:  Enabled
+         Last Surface Scan Completed: False
+         Unique Identifier: 00000000000000005000C50030000036
+         Disk Name: /dev/sdi
+         Mount Points: None
+         Logical Drive Label: Logical Drive 9
+         Drive Type: Data
+         LD Acceleration Method: Controller Cache
+
+
+   Array J
+
+      Logical Drive: 10
+         Size: 14.55 TB
+         Fault Tolerance: 0
+         Heads: 255
+         Sectors Per Track: 32
+         Cylinders: 65535
+         Strip Size: 256 KB
+         Full Stripe Size: 256 KB
+         Status: OK
+         MultiDomain Status: OK
+         Caching:  Enabled
+         Last Surface Scan Completed: False
+         Unique Identifier: 00000000000000005000C50030000037
+         Disk Name: /dev/sdj
+         Mount Points: None
+         Logical Drive Label: Logical Drive 10
+         Drive Type: Data
+         LD Acceleration Method: Controller Cache
+
+
+   Array K
+
+      Logical Drive: 11
+         Size: 14.55 TB
+         Fault Tolerance: 0
+         Heads: 255
+         Sectors Per Track: 32
+         Cylinders: 65535
+         Strip Size: 256 KB
+         Full Stripe Size: 256 KB
+         Status: OK
+         MultiDomain Status: OK
+         Caching:  Enabled
+         Last Surface Scan Completed: False
+         Unique Identifier: 00000000000000005000C50030000038
+         Disk Name: /dev/sdk
+         Mount Points: None
+         Logical Drive Label: Logical Drive 11
+         Drive Type: Data
+         LD Acceleration Method: Controller Cache
+
+
+   Array L
+
+      Logical Drive: 12
+         Size: 14.55 TB
+         Fault Tolerance: 0
+         Heads: 255
+         Sectors Per Track: 32
+         Cylinders: 65535
+         Strip Size: 256 KB
+         Full Stripe Size: 256 KB
+         Status: OK
+         MultiDomain Status: OK
+         Caching:  Enabled
+         Last Surface Scan Completed: False
+         Unique Identifier: 00000000000000005000C50030000039
+         Disk Name: /dev/sdl
+         Mount Points: None
+         Logical Drive Label: Logical Drive 12
+         Drive Type: Data
+         LD Acceleration Method: Controller Cache
+
+
+   Array M
+
+      Logical Drive: 13
+         Size: 14.55 TB
+         Fault Tolerance: 0
+         Heads: 255
+         Sectors Per Track: 32
+         Cylinders: 65535
+         Strip Size: 256 KB
+         Full Stripe Size: 256 KB
+         Status: OK
+         MultiDomain Status: OK
+         Caching:  Enabled
+         Last Surface Scan Completed: False
+         Unique Identifier: 00000000000000005000C5003000003A
+         Disk Name: /dev/sdm
+         Mount Points: None
+         Logical Drive Label: Logical Drive 13
+         Drive Type: Data
+         LD Acceleration Method: Controller Cache
+
+
+   Array N
+
+      Logical Drive: 14
+         Size: 14.55 TB
+         Fault Tolerance: 0
+         Heads: 255
+         Sectors Per Track: 32
+         Cylinders: 65535
+         Strip Size: 256 KB
+         Full Stripe Size: 256 KB
+         Status: OK
+         MultiDomain Status: OK
+         Caching:  Enabled
+         Last Surface Scan Completed: False
+         Unique Identifier: 00000000000000005000C5003000003B
+         Disk Name: /dev/sdn
+         Mount Points: None
+         Logical Drive Label: Logical Drive 14
+         Drive Type: Data
+         LD Acceleration Method: Controller Cache
+
+
+   Array O
+
+      Logical Drive: 15
+         Size: 14.55 TB
+         Fault Tolerance: 0
+         Heads: 255
+         Sectors Per Track: 32
+         Cylinders: 65535
+         Strip Size: 256 KB
+         Full Stripe Size: 256 KB
+         Status: OK
+         MultiDomain Status: OK
+         Caching:  Enabled
+         Last Surface Scan Completed: False
+         Unique Identifier: 00000000000000005000C5003000003C
+         Disk Name: /dev/sdo
+         Mount Points: None
+         Logical Drive Label: Logical Drive 15
+         Drive Type: Data
+         LD Acceleration Method: Controller Cache
+
+
