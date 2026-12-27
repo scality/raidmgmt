@@ -271,12 +271,12 @@ func TestLogicalVolumeCacheOptions(t *testing.T) {
 		expected *logicalvolume.CacheOptions
 	}{
 		{
-			name:    "caching enabled: controller cache, read and write policies unknown",
+			name:    "caching enabled: every policy unknown, they are controller-wide",
 			fixture: "logicalvolumes/show/detail/2",
 			expected: &logicalvolume.CacheOptions{
 				ReadPolicy:  logicalvolume.ReadPolicyUnknown,
 				WritePolicy: logicalvolume.WritePolicyUnknown,
-				IOPolicy:    logicalvolume.IOPolicyCached,
+				IOPolicy:    logicalvolume.IOPolicyUnknown,
 			},
 		},
 		{
@@ -316,6 +316,6 @@ func TestLogicalVolumesCacheOptionsFromCapture(t *testing.T) {
 
 	for _, lv := range lvs {
 		require.NotNil(t, lv.CacheOptions, "logical drive %s", lv.ID)
-		assert.Equal(t, logicalvolume.IOPolicyCached, lv.CacheOptions.IOPolicy, "logical drive %s", lv.ID)
+		assert.Equal(t, logicalvolume.IOPolicyUnknown, lv.CacheOptions.IOPolicy, "logical drive %s", lv.ID)
 	}
 }

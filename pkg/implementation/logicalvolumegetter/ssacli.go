@@ -234,8 +234,9 @@ func parseLVLine(logicalVolume *logicalvolume.LogicalVolume, line string) error 
 // for reads and writes, the equivalent of no read ahead, write through and
 // direct IO. Enabled only says the controller cache serves the drive: read
 // ahead and write back depend on controller-wide settings (cache ratio, battery,
-// no-battery write cache), so they stay unknown. Any other value leaves every
-// policy unknown.
+// no-battery write cache), and the controller cache does not match the MegaRAID
+// IO policy (direct IO still writes through the cache), so every policy stays
+// unknown, as for any other value.
 func parseSSACLICaching(value string) *logicalvolume.CacheOptions {
 	switch strings.TrimSpace(value) {
 	case "Disabled":
@@ -243,12 +244,6 @@ func parseSSACLICaching(value string) *logicalvolume.CacheOptions {
 			ReadPolicy:  logicalvolume.ReadPolicyNoReadAhead,
 			WritePolicy: logicalvolume.WritePolicyWriteThrough,
 			IOPolicy:    logicalvolume.IOPolicyDirect,
-		}
-	case "Enabled":
-		return &logicalvolume.CacheOptions{
-			ReadPolicy:  logicalvolume.ReadPolicyUnknown,
-			WritePolicy: logicalvolume.WritePolicyUnknown,
-			IOPolicy:    logicalvolume.IOPolicyCached,
 		}
 	default:
 		return &logicalvolume.CacheOptions{
