@@ -261,3 +261,61 @@ func TestLogicalVolumesTwoCards(t *testing.T) {
 		})
 	}
 }
+
+// The "Caching" line of a logical drive sets its cache options. The disabled
+// fixture is capture 2 with caching turned off, as `ssacli ... modify caching=disable` shows it.
+func TestLogicalVolumeCacheOptions(t *testing.T) {
+	tests := []struct {
+		name     string
+		fixture  string
+		expected *logicalvolume.CacheOptions
+	}{
+		{
+			name:    "caching enabled: controller cache, read and write policies unknown",
+			fixture: "logicalvolumes/show/detail/2",
+			expected: &logicalvolume.CacheOptions{
+				ReadPolicy:  logicalvolume.ReadPolicyUnknown,
+				WritePolicy: logicalvolume.WritePolicyUnknown,
+				IOPolicy:    logicalvolume.IOPolicyCached,
+			},
+		},
+		{
+			name:    "caching disabled: no read ahead, write through, direct",
+			fixture: "logicalvolumes/show/detail/2_caching_disabled",
+			expected: &logicalvolume.CacheOptions{
+				ReadPolicy:  logicalvolume.ReadPolicyNoReadAhead,
+				WritePolicy: logicalvolume.WritePolicyWriteThrough,
+				IOPolicy:    logicalvolume.IOPolicyDirect,
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			mockRunner := new(MockCommandRunner)
+			s := logicalvolumegetter.SSACLI{SSACLI: mockRunner}
+			metadata := &logicalvolume.Metadata{CtrlMetadata: &raidcontroller.Metadata{ID: 0}, ID: "2"}
+
+			mockRunner.On("Run", []string{"controller", "slot=0", "show", "config"}).
+				Return(mockOutput("controller/show/config"), nil)
+			mockRunner.On("Run", []string{"controller", "slot=0", "logicaldrive", "2", "show", "detail"}).
+				Return(mockOutput(tt.fixture), nil)
+
+			lv, err := s.LogicalVolume(metadata)
+			require.NoError(t, err)
+			assert.Equal(t, tt.expected, lv.CacheOptions)
+		})
+	}
+}
+
+// Every logical drive of a real capture gets cache options.
+func TestLogicalVolumesCacheOptionsFromCapture(t *testing.T) {
+	lvs, err := logicalvolumegetter.ParseLogicalVolumesForTest(mockOutput("logicalvolumes/show/detail/sr932ip_slot3_all"))
+	require.NoError(t, err)
+	require.NotEmpty(t, lvs)
+
+	for _, lv := range lvs {
+		require.NotNil(t, lv.CacheOptions, "logical drive %s", lv.ID)
+		assert.Equal(t, logicalvolume.IOPolicyCached, lv.CacheOptions.IOPolicy, "logical drive %s", lv.ID)
+	}
+}
