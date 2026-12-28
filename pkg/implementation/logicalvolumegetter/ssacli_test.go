@@ -262,16 +262,17 @@ func TestLogicalVolumesTwoCards(t *testing.T) {
 	}
 }
 
-// The "Caching" line of a logical drive sets its cache options. The disabled
-// fixture is capture 2 with caching turned off, as `ssacli ... modify caching=disable` shows it.
+// The "Caching" line of a logical drive sets its cache options.
 func TestLogicalVolumeCacheOptions(t *testing.T) {
 	tests := []struct {
 		name     string
+		id       string
 		fixture  string
 		expected *logicalvolume.CacheOptions
 	}{
 		{
 			name:    "caching enabled: every policy unknown, they are controller-wide",
+			id:      "2",
 			fixture: "logicalvolumes/show/detail/2",
 			expected: &logicalvolume.CacheOptions{
 				ReadPolicy:  logicalvolume.ReadPolicyUnknown,
@@ -281,7 +282,8 @@ func TestLogicalVolumeCacheOptions(t *testing.T) {
 		},
 		{
 			name:    "caching disabled: no read ahead, write through, direct",
-			fixture: "logicalvolumes/show/detail/2_caching_disabled",
+			id:      "1",
+			fixture: "logicalvolumes/show/detail/1",
 			expected: &logicalvolume.CacheOptions{
 				ReadPolicy:  logicalvolume.ReadPolicyNoReadAhead,
 				WritePolicy: logicalvolume.WritePolicyWriteThrough,
@@ -294,11 +296,11 @@ func TestLogicalVolumeCacheOptions(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			mockRunner := new(MockCommandRunner)
 			s := logicalvolumegetter.SSACLI{SSACLI: mockRunner}
-			metadata := &logicalvolume.Metadata{CtrlMetadata: &raidcontroller.Metadata{ID: 0}, ID: "2"}
+			metadata := &logicalvolume.Metadata{CtrlMetadata: &raidcontroller.Metadata{ID: 0}, ID: tt.id}
 
 			mockRunner.On("Run", []string{"controller", "slot=0", "show", "config"}).
 				Return(mockOutput("controller/show/config"), nil)
-			mockRunner.On("Run", []string{"controller", "slot=0", "logicaldrive", "2", "show", "detail"}).
+			mockRunner.On("Run", []string{"controller", "slot=0", "logicaldrive", tt.id, "show", "detail"}).
 				Return(mockOutput(tt.fixture), nil)
 
 			lv, err := s.LogicalVolume(metadata)
