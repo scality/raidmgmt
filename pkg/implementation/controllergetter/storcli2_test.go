@@ -116,6 +116,64 @@ func TestStorCLI2Controller(t *testing.T) {
 	// auto-configure behavior is UGood, so JBOD is supported but not active.
 	assert.True(t, controller.IsJBODSupported)
 	assert.False(t, controller.IsJBODEnabled)
+	// The DDR memory of the card, not the 3877 MiB used as firmware cache.
+	require.NotNil(t, controller.CacheSize)
+	assert.Equal(t, uint64(4096<<20), *controller.CacheSize)
+	require.NotNil(t, controller.HasBattery)
+	assert.True(t, *controller.HasBattery)
+	assert.Equal(t, raidcontroller.PersonalityRAID, controller.Personality)
+}
+
+// TestStorCLI2ControllerHardwareFacts uses payloads written by hand. The values
+// of the card without cache are those that a user published for an eHBA 9600-24i.
+func TestStorCLI2ControllerHardwareFacts(t *testing.T) {
+	t.Parallel()
+
+	noCache, noBattery := uint64(0), false
+
+	tests := []struct {
+		name     string
+		sections string
+		want     raidcontroller.RAIDController
+	}{
+		{
+			name: "card without cache",
+			sections: `,"Status":{"Controller Personality":"eHBA Personality"},` +
+				`"HwCfg":{"DDR Memory Size(MiB)":0,"Energy Pack":"Absent"}`,
+			want: raidcontroller.RAIDController{
+				CacheSize:   &noCache,
+				HasBattery:  &noBattery,
+				Personality: raidcontroller.PersonalityEHBA,
+			},
+		},
+		{
+			name:     "unreadable values",
+			sections: `,"HwCfg":{"DDR Memory Size(MiB)":"N/A","Energy Pack":"N/A"}`,
+		},
+		{
+			name: "facts not reported",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			empty := []byte(`{"Controllers":[{"Command Status":{"Status":"Success"},"Response Data":{}}]}`)
+			showAll := []byte(`{"Controllers":[{"Command Status":{"Status":"Success"},` +
+				`"Response Data":{"Basics":{}` + tt.sections + `}}]}`)
+
+			mockRunner := new(MockCommandRunner)
+			mockController(mockRunner, 1, showAll, empty, empty)
+
+			controller, err := controllergetter.NewStorCLI2(mockRunner).
+				Controller(&raidcontroller.Metadata{ID: 1})
+			require.NoError(t, err)
+			assert.Equal(t, tt.want.CacheSize, controller.CacheSize)
+			assert.Equal(t, tt.want.HasBattery, controller.HasBattery)
+			assert.Equal(t, tt.want.Personality, controller.Personality)
+		})
+	}
 }
 
 func TestStorCLI2ControllerNotFound(t *testing.T) {

@@ -123,6 +123,7 @@ func (a *Adapter) physicalDrive(
 		Type:     pd.DiskType(),
 		Status:   pd.PDStatus(),
 		JBOD:     jbod,
+		HotSpare: pd.IsHotSpare(),
 		// TODO : fill those fields
 		// Reason:   "",
 	}
@@ -144,6 +145,12 @@ func (a *Adapter) physicalDrive(
 	}
 
 	return physicalDrive, nil
+}
+
+// IsHotSpare reports whether the drive is a global or a dedicated hot spare,
+// or a spare under diagnostics (HSPShld).
+func (pd *PD) IsHotSpare() bool {
+	return pd.State == "GHS" || pd.State == "DHS" || pd.State == "HSPShld"
 }
 
 // DiskType returns the disk type of a physical drive.

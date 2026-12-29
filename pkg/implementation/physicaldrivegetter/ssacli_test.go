@@ -1,6 +1,7 @@
 package physicaldrivegetter
 
 import (
+	"bytes"
 	"errors"
 	"os"
 	"strconv"
@@ -572,5 +573,37 @@ func TestSSACLIPhysicalDrivesSRSeries(t *testing.T) {
 		assert.Regexp(t, `^2:1:\d+$`, pd.Slot)
 		assert.Equal(t, physicaldrive.DiskTypeHDD, pd.Type)
 		assert.Equal(t, physicaldrive.PDStatusUsed, pd.Status)
+	}
+}
+
+// TestSSACLIHotSpare rewrites the drive type of a captured drive. No capture of
+// a spare exists in testdata: "Spare Drive" comes from a published hpssacli output,
+// "active spare Drive" is assumed.
+func TestSSACLIHotSpare(t *testing.T) {
+	for driveType, expected := range map[string]bool{
+		"Spare Drive":        true,
+		"active spare Drive": true,
+		"Data Drive":         false,
+		"Unassigned Drive":   false,
+	} {
+		t.Run(driveType, func(t *testing.T) {
+			output := bytes.Replace(mockOutput("physicaldrives/1I.1.1_detail"),
+				[]byte("Drive Type: Unassigned Drive"), []byte("Drive Type: "+driveType), 1)
+
+			ssacli := new(MockCommandRunner)
+			ssacli.On("Run", mock.Anything).Return(output, nil)
+
+			lsblk := new(MockCommandRunner)
+			lsblk.On("Run", mock.Anything).Return([]byte(`{"blockdevices":[{"name":"/dev/sda"}]}`), nil)
+
+			s := &SSACLI{SSACLI: ssacli, LSBLK: lsblk}
+
+			drive, err := s.PhysicalDrive(&physicaldrive.Metadata{
+				CtrlMetadata: &raidcontroller.Metadata{ID: 0},
+				ID:           "1I:1:1",
+			})
+			assert.NoError(t, err)
+			assert.Equal(t, expected, drive.HotSpare)
+		})
 	}
 }

@@ -43,6 +43,7 @@ type (
 		Size          uint64   `json:"size,omitempty"`           // Size in bytes
 		Type          DiskType `json:"type,omitempty"`           // Type (e.g.: HDD, SSD)
 		JBOD          bool     `json:"jbod,omitempty"`           // Is the disk in JBOD mode
+		HotSpare      bool     `json:"hot_spare,omitempty"`      // Is the disk a global or dedicated hot spare
 		Status        PDStatus `json:"status,omitempty"`         // State (e.g.: Online, Offline, Failed)
 		Reason        string   `json:"reason,omitempty"`         // Reason for the disk state
 		DevicePath    string   `json:"device_path,omitempty"`    // Device path of the disk

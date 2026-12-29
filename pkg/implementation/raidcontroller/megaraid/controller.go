@@ -1,12 +1,14 @@
 package megaraid
 
 import (
+	"encoding/json"
 	"fmt"
 	"strings"
 
 	"github.com/pkg/errors"
 
 	"github.com/scality/raidmgmt/pkg/domain/entities/raidcontroller"
+	"github.com/scality/raidmgmt/pkg/implementation/controllergetter"
 	"github.com/scality/raidmgmt/pkg/utils"
 )
 
@@ -100,13 +102,49 @@ func (a *Adapter) controller(metadata *raidcontroller.Metadata) (
 		isJBODEnabled = strings.ToLower(capabilities.EnableJBOD) == "yes"
 	}
 
-	return &raidcontroller.RAIDController{
+	controller := &raidcontroller.RAIDController{
 		Metadata:        metadata,
 		Name:            strings.TrimSpace(basics.Model),
 		Serial:          strings.TrimSpace(basics.SerialNumber),
 		IsJBODSupported: isJBODSupported,
 		IsJBODEnabled:   isJBODEnabled,
-	}, nil
+	}
+
+	setHardwareFacts(controller, responseData)
+
+	return controller, nil
+}
+
+// setHardwareFacts fills the cache size, battery and personality from "/cN show
+// all". They are informational: a missing or unreadable key leaves its field
+// empty instead of failing the inventory.
+func setHardwareFacts(controller *raidcontroller.RAIDController, responseData json.RawMessage) {
+	// The battery is read from "HwCfg" only: "Supported Adapter Operations" has
+	// a "BBU" key too, which tells whether the card supports one.
+	hwCfg, err := utils.UnmarshalToPointer[HwCfg](responseData, "HwCfg")
+	if err == nil {
+		controller.CacheSize = parseMemorySize(hwCfg.OnBoardMemorySize)
+		controller.HasBattery = controllergetter.ParsePresence(hwCfg.BBU)
+	}
+
+	personality, err := utils.UnmarshalToPointer[string](responseData, "Current Personality")
+	if err == nil {
+		controller.Personality = controllergetter.ParsePersonality(*personality)
+	}
+}
+
+// parseMemorySize converts a memory size to bytes, or returns nil when it cannot
+// be read. storcli prints it without a space before the unit, such as "4096MB".
+func parseMemorySize(value string) *uint64 {
+	unit := strings.TrimLeft(value, "0123456789")
+	number := strings.TrimSuffix(value, unit)
+
+	size, err := utils.ConvertSizeBytes(number + " " + strings.TrimSpace(unit))
+	if err != nil {
+		return nil
+	}
+
+	return &size
 }
 
 // selectorCtrl returns the selector for a controller.

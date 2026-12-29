@@ -306,6 +306,11 @@ func (s *UnitTestSuite) TestController() {
 			s.NoError(err)
 			s.Equal("MegaRAID 9560-8i 4GB", controller.Name)
 			s.Equal("SKC5120859", controller.Serial)
+			s.Require().NotNil(controller.CacheSize)
+			s.Equal(uint64(4096<<20), *controller.CacheSize)
+			s.Require().NotNil(controller.HasBattery)
+			s.True(*controller.HasBattery)
+			s.Equal(raidcontroller.PersonalityRAID, controller.Personality)
 		}
 	}
 }
@@ -389,7 +394,31 @@ func (s *UnitTestSuite) TestPhysicalDrive() {
 			s.Equal(uint64(17999005346693), pDrive.Size)
 			s.Equal(physicaldrive.PDStatusUsed, pDrive.Status)
 			s.Equal(physicaldrive.DiskTypeHDD, pDrive.Type)
+			s.False(pDrive.HotSpare)
 		}
+	}
+}
+
+// TestPhysicalDriveHotSpare rewrites the state of a captured drive: no capture
+// of a hot spare exists.
+func (s *UnitTestSuite) TestPhysicalDriveHotSpare() {
+	for _, state := range []string{"GHS", "DHS", "HSPShld"} {
+		s.Run(state, func() {
+			s.SetupTest()
+
+			out := mockOutput("physicaldrives/show/e251s6")
+			out.Controllers[0].ResponseData = bytes.Replace(out.Controllers[0].ResponseData,
+				[]byte(`"State":"Onln"`), []byte(`"State":"`+state+`"`), 1)
+			s.mockRunner.On("Run", []string{"/c0/e251/s6", "show", "all"}).Return(out, nil)
+
+			pd, err := s.a.PhysicalDrive(&physicaldrive.Metadata{
+				CtrlMetadata: &raidcontroller.Metadata{ID: 0},
+				ID:           "251:6",
+			})
+
+			s.Require().NoError(err)
+			s.True(pd.HotSpare)
+		})
 	}
 }
 

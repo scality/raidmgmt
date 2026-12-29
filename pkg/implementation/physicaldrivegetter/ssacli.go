@@ -235,6 +235,9 @@ func (s *SSACLI) parsePhysicalDrive(block []byte) (*physicaldrive.PhysicalDrive,
 	}
 
 	physicalDrive.Status = facts.pdStatus()
+	// A spare is a "Spare Drive". Match the word in any case: ssacli has other
+	// kinds of spares, and their labels are not known.
+	physicalDrive.HotSpare = strings.Contains(strings.ToLower(facts.driveType), "spare")
 	// Reason keeps the raw ssacli label so a caller can react to a status this
 	// parser maps to something coarser, "Predictive Failure" in particular.
 	physicalDrive.Reason = facts.status

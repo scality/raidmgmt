@@ -220,15 +220,16 @@ func parseDrive(entry storcli2DrivesListEntry, ctrl *raidcontroller.Metadata) (
 			CtrlMetadata: ctrl,
 			ID:           info.EIDSlot,
 		},
-		Slot:   slot,
-		Vendor: strings.TrimSpace(detailed.Vendor),
-		Model:  strings.TrimSpace(info.Model),
-		Serial: strings.TrimSpace(detailed.SerialNumber),
-		WWN:    formatWWN(detailed.WWN),
-		Size:   size,
-		Type:   diskType(info.Intf, info.Med),
-		Status: pdStatus(info.State, info.Status),
-		JBOD:   isJBODState(info.State),
+		Slot:     slot,
+		Vendor:   strings.TrimSpace(detailed.Vendor),
+		Model:    strings.TrimSpace(info.Model),
+		Serial:   strings.TrimSpace(detailed.SerialNumber),
+		WWN:      formatWWN(detailed.WWN),
+		Size:     size,
+		Type:     diskType(info.Intf, info.Med),
+		Status:   pdStatus(info.State, info.Status),
+		JBOD:     isJBODState(info.State),
+		HotSpare: isHotSpareState(info.State),
 		// Reason carries the raw drive status, mirroring the ssacli getter.
 		Reason: info.Status,
 	}
@@ -340,8 +341,7 @@ func pdStatus(state, status string) physicaldrive.PDStatus {
 
 	case hasStateFamily(state, storcli2ConfState),
 		isJBODState(state),
-		hasStateFamily(state, storcli2GlobalHotSpareState),
-		hasStateFamily(state, storcli2DedicatedHotSpareState):
+		isHotSpareState(state):
 		return physicaldrive.PDStatusUsed
 	}
 
@@ -352,6 +352,13 @@ func pdStatus(state, status string) physicaldrive.PDStatus {
 // family, i.e. is the base state itself or one of its suffixed variants.
 func hasStateFamily(state, base string) bool {
 	return len(state) >= len(base) && strings.EqualFold(state[:len(base)], base)
+}
+
+// isHotSpareState reports whether a drive state belongs to the global or the
+// dedicated hot-spare family.
+func isHotSpareState(state string) bool {
+	return hasStateFamily(state, storcli2GlobalHotSpareState) ||
+		hasStateFamily(state, storcli2DedicatedHotSpareState)
 }
 
 // isJBODState reports whether a drive state belongs to the JBOD family,
