@@ -222,9 +222,36 @@ func parseLVLine(logicalVolume *logicalvolume.LogicalVolume, line string) error 
 	case "Disk Name":
 		logicalVolume.DevicePath = value
 		// TODO miss permanent path
+	case "Caching":
+		logicalVolume.CacheOptions = parseSSACLICaching(value)
 	}
 
 	return nil
+}
+
+// parseSSACLICaching maps the "Caching" line of a Smart Array logical drive to
+// CacheOptions. Disabled means the logical drive bypasses the controller cache
+// for reads and writes, the equivalent of no read ahead, write through and
+// direct IO. Enabled only says the controller cache serves the drive: read
+// ahead and write back depend on controller-wide settings (cache ratio, battery,
+// no-battery write cache), and the controller cache does not match the MegaRAID
+// IO policy (direct IO still writes through the cache), so every policy stays
+// unknown, as for any other value.
+func parseSSACLICaching(value string) *logicalvolume.CacheOptions {
+	switch strings.TrimSpace(value) {
+	case "Disabled":
+		return &logicalvolume.CacheOptions{
+			ReadPolicy:  logicalvolume.ReadPolicyNoReadAhead,
+			WritePolicy: logicalvolume.WritePolicyWriteThrough,
+			IOPolicy:    logicalvolume.IOPolicyDirect,
+		}
+	default:
+		return &logicalvolume.CacheOptions{
+			ReadPolicy:  logicalvolume.ReadPolicyUnknown,
+			WritePolicy: logicalvolume.WritePolicyUnknown,
+			IOPolicy:    logicalvolume.IOPolicyUnknown,
+		}
+	}
 }
 
 // extractInfoFromConfig extracts the RAID level and the physical drives metadata
