@@ -308,6 +308,29 @@ func TestStorCLI2IsJBODState(t *testing.T) {
 	}
 }
 
+// TestStorCLI2HotSpare checks the flag on a whole drive entry written by hand:
+// no capture of a hot spare exists.
+func TestStorCLI2HotSpare(t *testing.T) {
+	t.Parallel()
+
+	for state, expected := range map[string]bool{
+		"GHS": true, "GHSDgrd": true, "DHS": true, "DHSShld": true,
+		"Conf": false, "UConf": false, "JBOD": false,
+	} {
+		t.Run(state, func(t *testing.T) {
+			t.Parallel()
+
+			drive, err := parseDrive(storcli2DrivesListEntry{
+				Information: storcli2DriveInformation{
+					EIDSlot: "306:4", Size: "9.094 TiB", State: state, Status: "Good",
+				},
+			}, &raidcontroller.Metadata{ID: 0})
+			require.NoError(t, err)
+			assert.Equal(t, expected, drive.HotSpare)
+		})
+	}
+}
+
 func TestStorCLI2DiskType(t *testing.T) {
 	t.Parallel()
 

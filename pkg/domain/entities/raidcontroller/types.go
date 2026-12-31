@@ -11,6 +11,12 @@ type (
 		Serial          string // Serial number of the RAID controller card
 		IsJBODSupported bool   // Can the RAID controller card be set in JBOD mode
 		IsJBODEnabled   bool   // Is the RAID controller card in JBOD mode
+
+		// The fields below stay empty when the controller does not report them.
+
+		CacheSize   *uint64     // Size of the onboard cache memory in bytes
+		HasBattery  *bool       // Is a battery or a capacitor protecting the cache present
+		Personality Personality // Operating mode of the RAID controller card
 	}
 
 	// Metadata represents the metadata of a RAID controller card.

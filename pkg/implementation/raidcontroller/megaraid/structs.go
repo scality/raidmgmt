@@ -63,6 +63,11 @@ type (
 		RevisionNo                string `json:"Revision No"`
 	}
 
+	HwCfg struct {
+		BBU               string `json:"BBU"`
+		OnBoardMemorySize string `json:"On Board Memory Size"`
+	}
+
 	// Physical Drive.
 	PD struct {
 		EIDSlot  string `json:"EID:Slt"`

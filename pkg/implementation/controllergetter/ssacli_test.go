@@ -10,6 +10,7 @@ import (
 
 	"github.com/scality/raidmgmt/pkg/domain/entities/raidcontroller"
 	"github.com/scality/raidmgmt/pkg/implementation/controllergetter"
+	"github.com/scality/raidmgmt/pkg/utils"
 )
 
 type MockCommandRunner struct {
@@ -117,6 +118,9 @@ func TestController(t *testing.T) {
 			assert.Equal(t, metadata.ID, controller.ID)
 			assert.Equal(t, "P816i-a SR Gen10", controller.Name)
 			assert.Equal(t, "PWXLA0CRHF10FM", controller.Serial)
+			assert.Equal(t, uint64(4<<30), *controller.CacheSize)
+			assert.True(t, *controller.HasBattery)
+			assert.Equal(t, raidcontroller.PersonalityMixed, controller.Personality)
 		}
 	}
 }
@@ -132,10 +136,64 @@ func TestControllersTwoCards(t *testing.T) {
 
 	controllers, err := s.Controllers()
 	assert.NoError(t, err)
+
+	cacheSize := uint64(8 << 30)
+	hasBattery := true
+
 	assert.Equal(t, []*raidcontroller.RAIDController{
-		{Metadata: &raidcontroller.Metadata{ID: 2}, Name: "SR932i-p Gen11", Serial: "SIMC0001"},
-		{Metadata: &raidcontroller.Metadata{ID: 3}, Name: "SR932i-p Gen11", Serial: "SIMC0002"},
+		{
+			Metadata: &raidcontroller.Metadata{ID: 2}, Name: "SR932i-p Gen11", Serial: "SIMC0001",
+			CacheSize: &cacheSize, HasBattery: &hasBattery, Personality: raidcontroller.PersonalityMixed,
+		},
+		{
+			Metadata: &raidcontroller.Metadata{ID: 3}, Name: "SR932i-p Gen11", Serial: "SIMC0002",
+			CacheSize: &cacheSize, HasBattery: &hasBattery, Personality: raidcontroller.PersonalityMixed,
+		},
 	}, controllers)
+}
+
+// TestControllerHardwareFacts uses blocks written by hand: no capture of a card
+// without battery or without cache exists.
+func TestControllerHardwareFacts(t *testing.T) {
+	noBattery := false
+	cacheSize := uint64(512 * utils.MB)
+
+	tests := map[string]struct {
+		lines string
+		want  raidcontroller.RAIDController
+	}{
+		"no battery": {
+			lines: "   Battery/Capacitor Count: 0\n",
+			want:  raidcontroller.RAIDController{HasBattery: &noBattery},
+		},
+		"cache size with a unit": {
+			lines: "   Total Cache Size: 512 MB\n",
+			want:  raidcontroller.RAIDController{CacheSize: &cacheSize},
+		},
+		"no cache board": {
+			lines: "   Cache Board Present: False\n   Controller Mode: HBA\n   Pending Controller Mode: RAID\n",
+			want:  raidcontroller.RAIDController{Personality: raidcontroller.PersonalityHBA},
+		},
+		"unreadable values": {
+			lines: "   Total Cache Size: N/A\n   Battery/Capacitor Count: N/A\n",
+		},
+	}
+
+	for name, tt := range tests {
+		t.Run(name, func(t *testing.T) {
+			mockRunner := new(MockCommandRunner)
+			mockRunner.On("Run", []string{"controller", "slot=0", "show", "detail"}).
+				Return([]byte("\nSmart HBA H240ar in Slot 0 (Embedded)\n   Slot: 0\n"+tt.lines), nil)
+
+			s := &controllergetter.SSACLI{SSACLI: mockRunner}
+
+			controller, err := s.Controller(&raidcontroller.Metadata{ID: 0})
+			assert.NoError(t, err)
+			assert.Equal(t, tt.want.CacheSize, controller.CacheSize)
+			assert.Equal(t, tt.want.HasBattery, controller.HasBattery)
+			assert.Equal(t, tt.want.Personality, controller.Personality)
+		})
+	}
 }
 
 // TestControllerName checks the name read from the header line of each

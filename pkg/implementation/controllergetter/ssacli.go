@@ -136,7 +136,35 @@ func parseControllerLine(controller *raidcontroller.RAIDController, line string)
 		}
 
 		controller.ID = idInt
+
+	case "Total Cache Size":
+		controller.CacheSize = parseCacheSize(value)
+
+	case "Battery/Capacitor Count":
+		if count, err := strconv.Atoi(value); err == nil {
+			hasBattery := count > 0
+			controller.HasBattery = &hasBattery
+		}
+
+	case "Controller Mode":
+		controller.Personality = ParsePersonality(value)
 	}
 
 	return nil
+}
+
+// parseCacheSize converts a cache size to bytes, or returns nil when it cannot
+// be read. Older versions print a unit ("512 MB"), newer ones a bare number of GB.
+func parseCacheSize(value string) *uint64 {
+	sizeWithUnit := value
+	if !strings.Contains(value, " ") {
+		sizeWithUnit += " GB"
+	}
+
+	size, err := utils.ConvertSizeBytes(sizeWithUnit)
+	if err != nil {
+		return nil
+	}
+
+	return &size
 }

@@ -32,8 +32,18 @@ type RAIDController struct {
     Serial          string // Serial number of the RAID controller card
     IsJBODSupported bool   // Can the controller be set in JBOD mode
     IsJBODEnabled   bool   // Is the controller currently in JBOD mode
+
+    CacheSize   *uint64     // Size of the onboard cache memory in bytes
+    HasBattery  *bool       // Is a battery or a capacitor present
+    Personality Personality // raid, hba, ehba, jbod, mixed, unknown
 }
 ```
+
+`CacheSize`, `HasBattery` and `Personality` are informational. They stay empty
+when the controller does not report them, or reports a size or a battery value
+that cannot be read. A zero `CacheSize` is a real value: a card without cache.
+`CacheSize` is the memory of the card, not the smaller part that the firmware
+uses as cache (`Current Size of FW Cache`).
 
 #### `PhysicalDrive`
 
@@ -60,6 +70,7 @@ type PhysicalDrive struct {
     Size          uint64   // Size in bytes
     Type          DiskType // HDD, SSD, NVMe
     JBOD          bool     // Is the disk in JBOD mode
+    HotSpare      bool     // Is the disk a global or dedicated hot spare
     Status        PDStatus
     Reason        string   // Reason for the current status
     DevicePath    string   // e.g. /dev/sda

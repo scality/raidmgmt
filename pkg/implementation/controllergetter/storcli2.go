@@ -1,6 +1,7 @@
 package controllergetter
 
 import (
+	"encoding/json"
 	"fmt"
 	"strings"
 
@@ -49,6 +50,13 @@ const (
 	// storcli2PrimaryAutoConfigProp is the auto-configure property that holds the
 	// behavior applied to new drives.
 	storcli2PrimaryAutoConfigProp = "Primary Auto-configure behavior"
+
+	// storcli2MemorySizeKey, storcli2EnergyPackKey and storcli2PersonalityKey
+	// are the "/cN show all" keys of the cache memory, the battery and the
+	// operating mode.
+	storcli2MemorySizeKey  = "DDR Memory Size(MiB)"
+	storcli2EnergyPackKey  = "Energy Pack"
+	storcli2PersonalityKey = "Controller Personality"
 )
 
 type (
@@ -201,13 +209,38 @@ func (s *StorCLI2) Controller(metadata *raidcontroller.Metadata) (
 		return nil, errors.Wrapf(err, "failed to determine JBOD state for controller %d", metadata.ID)
 	}
 
-	return &raidcontroller.RAIDController{
+	controller := &raidcontroller.RAIDController{
 		Metadata:        metadata,
 		Name:            strings.TrimSpace(basics.ProductName),
 		Serial:          strings.TrimSpace(basics.SerialNumber),
 		IsJBODSupported: jbodSupported,
 		IsJBODEnabled:   jbodEnabled,
-	}, nil
+	}
+
+	setHardwareFacts(controller, cmd.Controllers[0].ResponseData)
+
+	return controller, nil
+}
+
+// setHardwareFacts fills the cache size, battery and personality from "/cN show
+// all". They are informational: a missing or unreadable key leaves its field
+// empty instead of failing the inventory.
+func setHardwareFacts(controller *raidcontroller.RAIDController, responseData json.RawMessage) {
+	sizeMiB, err := utils.UnmarshalToPointer[uint64](responseData, storcli2MemorySizeKey)
+	if err == nil {
+		size := *sizeMiB * utils.MB
+		controller.CacheSize = &size
+	}
+
+	energyPack, err := utils.UnmarshalToPointer[string](responseData, storcli2EnergyPackKey)
+	if err == nil {
+		controller.HasBattery = ParsePresence(*energyPack)
+	}
+
+	personality, err := utils.UnmarshalToPointer[string](responseData, storcli2PersonalityKey)
+	if err == nil {
+		controller.Personality = ParsePersonality(*personality)
+	}
 }
 
 // jbodSupported reports whether the controller is JBOD-capable, read from the
